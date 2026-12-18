@@ -27,6 +27,10 @@ make portal   # portal de conhecimento (outro terminal)
 | Prometheus | http://localhost:9090 |
 | Grafana (sem login) | http://localhost:3000 → Dashboards → Lab |
 
+Para gerar falhas e coletar dados rotulados: `make chaos-train` (e `make chaos-stop` para parar). O ground truth fica em `labs/lab-1-anomaly-detection/data/events/events.jsonl`.
+
+**Durante a coleta, o Mac não pode dormir** (pausa os contêineres e cria buracos nos dados): rode `make keep-awake` em um terminal separado.
+
 Para derrubar: `make down`. Para apagar também os dados coletados: `docker compose -f platform/compose/docker-compose.yml down -v`.
 
 ## Laboratórios

@@ -7,7 +7,7 @@ services:
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
-      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.time=30d   # janela folgada para extrair o dataset na fase 3
     ports:
       - "9090:9090"
     volumes:
@@ -32,6 +32,30 @@ services:
       MAX_USERS: "30"
     volumes:
       - ../../labs/lab-1-anomaly-detection/apps/load-generator:/mnt/locust:ro
+
+  # Só sobe com o profile "chaos" (make chaos-train / chaos-test): a coleta de dados com
+  # falhas é uma decisão explícita, não algo que começa sozinho com o make up.
+  fault-injector:
+    build: ../../labs/lab-1-anomaly-detection/apps/fault-injector
+    container_name: fault-injector
+    profiles: ["chaos"]
+    depends_on:
+      - target-app
+    stop_grace_period: 20s
+    environment:
+      MODE: ${MODE:-train}   # train: sem o tipo reservado | test: inclui a degradação
+      SEED: ${SEED:-42}
+      # ritmo do calendário de falhas (segundos); os defaults são o perfil "normal"
+      INITIAL_DELAY_S: ${INITIAL_DELAY_S:-600}
+      GAP_MIN_S: ${GAP_MIN_S:-300}
+      GAP_MAX_S: ${GAP_MAX_S:-900}
+      DUR_MIN_S: ${DUR_MIN_S:-120}
+      DUR_MAX_S: ${DUR_MAX_S:-360}
+      TARGET: http://target-app:8000
+      EVENTS_PATH: /data/events/events.jsonl
+    volumes:
+      # o ground truth fica no host (fora do git) para a fase 3 ler
+      - ../../labs/lab-1-anomaly-detection/data:/data
 
   grafana:
     image: grafana/grafana:12.1.0

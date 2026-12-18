@@ -307,5 +307,21 @@
         }
       ]
     }
-  ]
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Falhas injetadas",
+        "enable": true,
+        "iconColor": "red",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "expr": "chaos_fault_active == 1",
+        "step": "30s",
+        "titleFormat": "{{type}}"
+      }
+    ]
+  }
 }

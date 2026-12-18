@@ -9,3 +9,9 @@ site/
 labs/*/data/
 labs/*/models/
 *.parquet
+
+# exceção: dado de entrada do lab star-wars (não é gerado)
+!labs/star-wars/dados_clones.parquet
+
+# config de outra ferramenta de agentes
+.kilo/
