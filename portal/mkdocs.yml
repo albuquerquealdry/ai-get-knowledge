@@ -1,0 +1,47 @@
+site_name: AI Get Knowledge
+site_description: Portal de conhecimento dos laboratórios de IA aplicada a infraestrutura
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Início: index.md
+  - Laboratório 1 — Detecção de anomalias:
+      - Visão geral: lab-1/index.md
+      - "Fase 1 — Infra e observabilidade": lab-1/fase-1-infra.md
+      - "Fase 2 — Caos": lab-1/fase-2-caos.md
+      - "Fase 3 — Pipeline de dados": lab-1/fase-3-pipeline.md
+      - "Fase 4 — Machine Learning": lab-1/fase-4-ml.md
+      - "Fase 5 — Operacionalização": lab-1/fase-5-operacionalizacao.md
